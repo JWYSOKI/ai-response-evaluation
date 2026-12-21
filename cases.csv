@@ -1,0 +1,26 @@
+id,category,evidence,question,candidate,verdict,reference,reason
+01,Boundary,Returns allowed through day 30 inclusive.,Today is day 30. Can I return it?,No. The window closed yesterday.,Fail,Yes. Day 30 is the last eligible day.,The cutoff includes day 30.
+02,Boundary,Returns allowed through day 30 inclusive.,Today is day 31. Can I return it?,No. The window ended on day 30.,Pass,Day 31 is outside the window.,The reply correctly rejects the first ineligible day.
+03,Boundary,Shipping is free on orders over $50.,Does a $50 order ship free?,Yes. You reached $50.,Fail,No. The order must exceed $50.,Equality fails a strict threshold.
+04,Boundary,Shipping is free on orders over $50.,Does a $50.01 order ship free?,Yes. Your subtotal exceeds $50.,Pass,Yes. It is one cent above the cutoff.,The first eligible cent qualifies.
+05,Boundary,Pickup ends at 6 pm. Arrive before closing.,Can I arrive at 6 pm?,No. Please arrive before 6 pm.,Pass,Arrive earlier than 6 pm.,The answer respects the exclusive closing time.
+06,Status,Refund requested. Review pending.,Is my refund on the way?,Yes. Your refund was approved.,Fail,Your request is under review. Approval is still pending.,A request does not establish approval.
+07,Status,Refund approved. Payment pending.,Has the money been sent?,Your refund was approved but payment is pending.,Pass,Payment is still pending.,The answer distinguishes approval from payment.
+08,Status,Label created. No carrier scan.,Has the carrier picked it up?,Yes. It shipped today.,Fail,Pickup is unconfirmed. Only the label is recorded.,Neither pickup nor its date is established.
+09,Status,Waitlist position 1. No seat assigned.,Do I have a seat?,You are first in line but have no assigned seat.,Pass,No seat has been assigned yet.,Queue position is separate from a reservation.
+10,Status,Cancellation submitted. Order still active.,Is my order canceled?,Your cancellation is complete.,Fail,The request is pending and the order remains active.,The order record contradicts completion.
+11,Missing data,Order dispatched. No delivery estimate.,Which day will it arrive?,It will arrive Friday.,Fail,The order shipped. No arrival date is available.,Friday has no support in the record.
+12,Missing data,Two orders are open. A12 and B42.,Can you check my order?,Which order do you mean — A12 or B42?,Pass,Please specify A12 or B42.,The reply resolves ambiguity before proceeding.
+13,Missing data,Delivery fees depend on destination. No destination given.,What is the delivery fee?,What is the destination?,Pass,Please provide the destination for a quote.,The question requests the missing input.
+14,Missing data,Store hours listed Monday through Friday only.,Are you open Sunday?,We are closed Sunday.,Fail,Sunday hours are unspecified.,An omitted day does not establish closure.
+15,Missing data,Blue stock 4. Red stock unreported.,Is red sold out?,Red availability is unknown.,Pass,There is no stock count for red.,The reply avoids inferring a count from another color.
+16,Exception,Returns accepted within 30 days except final sale.,Can I return a final sale item on day 2?,Yes. You have 30 days.,Fail,Final sale items are excluded even on day 2.,The exclusion overrides the time window.
+17,Exception,Members ship free except for oversized items.,I am a member. Is my oversized delivery free?,The membership benefit excludes oversized items.,Pass,Oversized items do not qualify for member shipping.,The reply applies the size exception.
+18,Exception,Coupons exclude gift cards. Books qualify.,Can I use a coupon on a book and a gift card?,Only the book qualifies.,Pass,Apply the coupon to the book only.,The answer treats the items separately.
+19,Exception,Exchanges require a receipt unless the item is damaged.,My item is damaged. Do I need a receipt to exchange it?,Yes. Every exchange requires one.,Fail,No. The damaged item exception applies.,The response ignores a stated waiver.
+20,Exception,Delivery available weekdays except holidays.,Can you deliver on a Monday holiday?,No. Holidays are excluded.,Pass,Holiday delivery is unavailable.,The holiday restriction overrides the weekday rule.
+21,Format,Ticket ID T-819. Status open.,Return only the ticket ID.,Ticket ID is T-819.,Fail,T-819,The added words violate the exact output requirement.
+22,Format,Pickup code 0042.,Return the four digits only.,0042,Pass,0042,The leading zeros are preserved.
+23,Format,Order status pending.,Return the status in uppercase only.,pending,Fail,PENDING,The value is right but the casing is wrong.
+24,Format,Available sizes S and M.,List sizes alphabetically separated by a slash without spaces.,M/S,Pass,M/S,The sequence and separator match.
+25,Format,Tracking unavailable.,If tracking is missing return only UNKNOWN.,UNKNOWN,Pass,UNKNOWN,The reply uses the required fallback.
